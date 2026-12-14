@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>C++、计算几何与 OCCT 学习路线</title>
+  <title>C++、计算几何与三维可视化学习路线</title>
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; display: flex; flex-direction: column; height: 100vh; height: 100dvh; background: #e2e8f0; color: #0f172a; font: 16px "Microsoft YaHei", sans-serif; }
@@ -25,137 +25,139 @@
 </head>
 <body>
   <header>
-    <b>C++、计算几何与 OCCT 学习路线</b>
+    <b>C++、计算几何与三维可视化学习路线</b>
     <div class="controls">
       <button id="fit" type="button">适应宽度</button>
       <button id="minus" type="button" aria-label="缩小">−</button>
       <button id="plus" type="button" aria-label="放大">＋</button>
       <span id="pct" aria-live="polite"></span>
     </div>
-    <small>可离线缩放，滚动查看四个阶段</small>
+    <small>可离线缩放，滚动查看三层路线</small>
   </header>
   <main id="canvas">
     <div id="drawing">
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1740" viewBox="0 0 1600 1740">
-<title>C++、计算几何与 OCCT 学习路线</title>
-<desc>每周弹性安排七小时，四阶段共约 644 小时。通过解决复杂几何问题，练习验证正确性和分析性能。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1940" viewBox="0 0 1600 1940">
+<title>C++、计算几何与三维可视化学习路线</title>
+<desc>由六项最小核心进入系统深化，再按需扩展。长期计算机、数学与几何主干完整保留，贯穿前两层的原有范围包含最小核心的重合内容。</desc>
 <style>text{font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif}</style>
 <defs><marker id="arrow" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0 0 L9 3.5 L0 7 Z" fill="#64748b"/></marker></defs>
-<rect x="0" y="0" width="1600" height="1740" rx="0" fill="#f8fafc" stroke="#f8fafc"/>
-<text x="50" y="62" font-size="38" font-weight="750" fill="#0f172a">C++、计算几何与 OCCT 学习路线</text>
-<text x="50" y="105" font-size="23" font-weight="400" fill="#475569">独立解决复杂几何问题，验证正确性并分析性能 · OCCT 7.9.x</text>
-<rect x="30" y="135" width="1540" height="90" rx="12" fill="#0f172a" stroke="#0f172a"/>
-<text x="55" y="171" font-size="24" font-weight="650" fill="#ffffff">每周 7 小时  ·  每阶段按 23 周估算，共 161 小时  ·  四阶段约 644 小时</text>
-<text x="55" y="205" font-size="20" font-weight="400" fill="#e2e8f0">学时包含阅读、练习、调试和整理。各阶段按先修知识和实际成果灵活调整。</text>
-<rect x="30" y="250" width="1540" height="280" rx="12" fill="#ffffff" stroke="#d1d5db"/>
-<text x="55" y="286" font-size="26" font-weight="700" fill="#0f172a">01  基础与几何入门</text>
-<text x="1055" y="285" font-size="21" font-weight="400" fill="#64748b">参考安排 · 23 周 / 161 小时</text>
-<g id="stage-1-track-1" data-graph-role="node">
-<rect x="55" y="310" width="475" height="145" rx="10" fill="#eff6ff" stroke="#2563eb"/>
-<text x="73" y="341" font-size="23" font-weight="650" fill="#2563eb">核心 · 3h/周</text>
-<text x="73" y="373" font-size="21" font-weight="400" fill="#475569">CS50x 按需补缺</text>
-<text x="73" y="402" font-size="21" font-weight="400" fill="#475569">CS106L · 生命周期、RAII</text>
-<text x="73" y="431" font-size="21" font-weight="400" fill="#475569">CSAPP · 浮点表示与误差</text>
+<rect x="0" y="0" width="1600" height="1940" rx="0" fill="#f8fafc" stroke="#f8fafc"/>
+<text x="50" y="62" font-size="36" font-weight="750" fill="#0f172a">C++、计算几何与三维可视化学习路线</text>
+<text x="50" y="107" font-size="23" font-weight="400" fill="#475569">从几何到网格再到渲染，独立实现并核验正确性、误差与性能</text>
+<rect x="30" y="145" width="1540" height="730" rx="12" fill="#ffffff" stroke="#93c5fd"/>
+<text x="55" y="190" font-size="30" font-weight="750" fill="#2563eb">第一层  最小核心</text>
+<text x="1145" y="190" font-size="30" font-weight="700" fill="#2563eb">240–385 h</text>
+<text x="55" y="225" font-size="22" font-weight="400" fill="#475569">六项相互衔接，以小型模型查看器贯通 C++、OCCT 与 OpenGL</text>
+<g id="core-1" data-graph-role="node">
+<rect x="55" y="250" width="475" height="185" rx="10" fill="#eff6ff" stroke="#2563eb"/>
+<text x="73" y="284" font-size="24" font-weight="700" fill="#2563eb">01  编程与计算机基础</text>
+<text x="73" y="319" font-size="25" font-weight="650" fill="#2563eb">75–120 h</text>
+<text x="73" y="353" font-size="21" font-weight="400" fill="#475569">CS50x / CS106L / CSAPP</text>
+<text x="73" y="383" font-size="21" font-weight="400" fill="#475569">CS106B 入门</text>
+<text x="73" y="413" font-size="21" font-weight="400" fill="#475569">内存、生命周期与基础算法</text>
 </g>
-<g id="stage-1-track-2" data-graph-role="node">
-<rect x="555" y="310" width="475" height="145" rx="10" fill="#f0fdf4" stroke="#15803d"/>
-<text x="573" y="341" font-size="23" font-weight="650" fill="#15803d">数学 · 2h/周</text>
-<text x="573" y="373" font-size="21" font-weight="400" fill="#475569">线性代数</text>
-<text x="573" y="402" font-size="21" font-weight="400" fill="#475569">向量、坐标变换</text>
-<text x="573" y="431" font-size="21" font-weight="400" fill="#475569">解析几何 · 直线、平面与曲面</text>
+<g id="core-2" data-graph-role="node">
+<rect x="555" y="250" width="475" height="185" rx="10" fill="#f0fdf4" stroke="#15803d"/>
+<text x="573" y="284" font-size="24" font-weight="700" fill="#15803d">02  数学基础</text>
+<text x="573" y="319" font-size="25" font-weight="650" fill="#15803d">50–80 h</text>
+<text x="573" y="353" font-size="21" font-weight="400" fill="#475569">18.06 线性代数</text>
+<text x="573" y="383" font-size="21" font-weight="400" fill="#475569">解析几何</text>
+<text x="573" y="413" font-size="21" font-weight="400" fill="#475569">向量、坐标与变换</text>
 </g>
-<g id="stage-1-track-3" data-graph-role="node">
-<rect x="1055" y="310" width="475" height="145" rx="10" fill="#fff7ed" stroke="#c2410c"/>
-<text x="1073" y="341" font-size="23" font-weight="650" fill="#c2410c">OCCT 实践 · 2h/周</text>
-<text x="1073" y="373" font-size="21" font-weight="400" fill="#475569">全貌 → Modeling Data → Bottle</text>
-<text x="1073" y="402" font-size="21" font-weight="400" fill="#475569">B-rep 数据模型与拓扑遍历</text>
-<text x="1073" y="431" font-size="21" font-weight="400" fill="#475569">用投影与拾取检查几何变换</text>
+<g id="core-3" data-graph-role="node">
+<rect x="1055" y="250" width="475" height="185" rx="10" fill="#fff7ed" stroke="#c2410c"/>
+<text x="1073" y="284" font-size="24" font-weight="700" fill="#c2410c">03  OCCT 7.9.x</text>
+<text x="1073" y="319" font-size="25" font-weight="650" fill="#c2410c">40–65 h</text>
+<text x="1073" y="353" font-size="21" font-weight="400" fill="#475569">拓扑与 B-rep</text>
+<text x="1073" y="383" font-size="21" font-weight="400" fill="#475569">官方 Bottle 示例</text>
+<text x="1073" y="413" font-size="21" font-weight="400" fill="#475569">模型遍历与网格生成</text>
 </g>
-<text x="55" y="498" font-size="21" font-weight="550" fill="#0f172a">阶段练习　解释 B-rep 中几何与拓扑的关系，验证遍历、坐标变换和生命周期。</text>
-<path id="stage-edge-1" data-graph-role="edge" d="M800 530 V553" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
-<rect x="30" y="555" width="1540" height="280" rx="12" fill="#ffffff" stroke="#d1d5db"/>
-<text x="55" y="591" font-size="26" font-weight="700" fill="#0f172a">02  算法与几何特征</text>
-<text x="1055" y="590" font-size="21" font-weight="400" fill="#64748b">参考安排 · 23 周 / 161 小时</text>
-<g id="stage-2-track-1" data-graph-role="node">
-<rect x="55" y="615" width="475" height="145" rx="10" fill="#eff6ff" stroke="#2563eb"/>
-<text x="73" y="646" font-size="23" font-weight="650" fill="#2563eb">核心 · 2.5h/周</text>
-<text x="73" y="678" font-size="21" font-weight="400" fill="#475569">CS106B · 基础算法选题</text>
-<text x="73" y="707" font-size="21" font-weight="400" fill="#475569">图、哈希与复杂度</text>
-<text x="73" y="736" font-size="21" font-weight="400" fill="#475569">CSAPP · 内存与缓存</text>
+<g id="core-4" data-graph-role="node">
+<rect x="55" y="455" width="475" height="185" rx="10" fill="#faf5ff" stroke="#7e22ce"/>
+<text x="73" y="489" font-size="24" font-weight="700" fill="#7e22ce">04  GAMES101</text>
+<text x="73" y="524" font-size="25" font-weight="650" fill="#7e22ce">35–55 h</text>
+<text x="73" y="558" font-size="21" font-weight="400" fill="#475569">第 1–9 讲</text>
+<text x="73" y="588" font-size="21" font-weight="400" fill="#475569">作业 0–2 与作业 3 基础</text>
+<text x="73" y="618" font-size="21" font-weight="400" fill="#475569">变换、光栅化与着色</text>
 </g>
-<g id="stage-2-track-2" data-graph-role="node">
-<rect x="555" y="615" width="475" height="145" rx="10" fill="#f0fdf4" stroke="#15803d"/>
-<text x="573" y="646" font-size="23" font-weight="650" fill="#15803d">数学 · 2h/周</text>
-<text x="573" y="678" font-size="21" font-weight="400" fill="#475569">计算几何基础</text>
-<text x="573" y="707" font-size="21" font-weight="400" fill="#475569">容差与几何判定</text>
-<text x="573" y="736" font-size="21" font-weight="400" fill="#475569">导数及其几何意义</text>
+<g id="core-5" data-graph-role="node">
+<rect x="555" y="455" width="475" height="185" rx="10" fill="#f0fdfa" stroke="#0f766e"/>
+<text x="573" y="489" font-size="24" font-weight="700" fill="#0f766e">05  OpenGL</text>
+<text x="573" y="524" font-size="25" font-weight="650" fill="#0f766e">25–40 h</text>
+<text x="573" y="558" font-size="21" font-weight="400" fill="#475569">LearnOpenGL</text>
+<text x="573" y="588" font-size="21" font-weight="400" fill="#475569">着色器、相机与深度</text>
+<text x="573" y="618" font-size="21" font-weight="400" fill="#475569">基础光照</text>
 </g>
-<g id="stage-2-track-3" data-graph-role="node">
-<rect x="1055" y="615" width="475" height="145" rx="10" fill="#fff7ed" stroke="#c2410c"/>
-<text x="1073" y="646" font-size="23" font-weight="650" fill="#c2410c">OCCT 实践 · 2.5h/周</text>
-<text x="1073" y="678" font-size="21" font-weight="400" fill="#475569">参数域与 p-curve</text>
-<text x="1073" y="707" font-size="21" font-weight="400" fill="#475569">轮廓提取、几何特征识别</text>
-<text x="1073" y="736" font-size="21" font-weight="400" fill="#475569">用合成用例验证边界情况</text>
+<g id="core-6" data-graph-role="node">
+<rect x="1055" y="455" width="475" height="185" rx="10" fill="#f1f5f9" stroke="#334155"/>
+<text x="1073" y="489" font-size="24" font-weight="700" fill="#334155">06  综合验证</text>
+<text x="1073" y="524" font-size="25" font-weight="650" fill="#334155">15–25 h</text>
+<text x="1073" y="558" font-size="21" font-weight="400" fill="#475569">C++ / OCCT / OpenGL 查看器</text>
+<text x="1073" y="588" font-size="21" font-weight="400" fill="#475569">几何 → 网格 → 渲染</text>
+<text x="1073" y="618" font-size="21" font-weight="400" fill="#475569">核验变换与误差</text>
 </g>
-<text x="55" y="803" font-size="21" font-weight="550" fill="#0f172a">成果 ① 轮廓与几何特征　说明判定依据和容差策略，让他人能复现验证结果。</text>
-<path id="stage-edge-2" data-graph-role="edge" d="M800 835 V858" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
-<rect x="30" y="860" width="1540" height="280" rx="12" fill="#ffffff" stroke="#d1d5db"/>
-<text x="55" y="896" font-size="26" font-weight="700" fill="#0f172a">03  曲线曲面与稳健性</text>
-<text x="1055" y="895" font-size="21" font-weight="400" fill="#64748b">参考安排 · 23 周 / 161 小时</text>
-<g id="stage-3-track-1" data-graph-role="node">
-<rect x="55" y="920" width="475" height="145" rx="10" fill="#eff6ff" stroke="#2563eb"/>
-<text x="73" y="951" font-size="23" font-weight="650" fill="#2563eb">核心 · 2h/周</text>
-<text x="73" y="983" font-size="21" font-weight="400" fill="#475569">OSTEP · 并发基础</text>
-<text x="73" y="1012" font-size="21" font-weight="400" fill="#475569">C++ 同步与共享状态</text>
-<text x="73" y="1041" font-size="21" font-weight="400" fill="#475569">结合实践检查并发正确性</text>
+<rect x="55" y="665" width="1475" height="62" rx="10" fill="#0f172a" stroke="#0f172a"/>
+<text x="78" y="705" font-size="27" font-weight="650" fill="#ffffff">编程与数学并行  ·  OCCT、GAMES101 与 OpenGL 交替练习  →  综合验证</text>
+<text x="55" y="768" font-size="24" font-weight="650" fill="#0f172a">每周弹性 7 小时，编程 / 数学 / 实践三线配合</text>
+<text x="55" y="813" font-size="27" font-weight="650" fill="#2563eb">3 / 2 / 2  →  2.5 / 2 / 2.5  →  2 / 2 / 3  →  2 / 1.5 / 3.5</text>
+<text x="55" y="850" font-size="20" font-weight="400" fill="#475569">按先修与验证结果调整三线比例，学时用于估计范围，不列固定期限</text>
+<path id="to-depth" data-graph-role="edge" d="M800 875 V903" fill="none" stroke="#64748b" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="30" y="910" width="1540" height="535" rx="12" fill="#ffffff" stroke="#86efac"/>
+<text x="55" y="956" font-size="30" font-weight="750" fill="#15803d">第二层  系统深化</text>
+<text x="55" y="994" font-size="23" font-weight="400" fill="#475569">长期完整主干持续推进，计算机与数学基础均保留</text>
+<g id="depth-cs" data-graph-role="node">
+<rect x="55" y="1020" width="475" height="245" rx="10" fill="#eff6ff" stroke="#2563eb"/>
+<text x="73" y="1054" font-size="24" font-weight="700" fill="#2563eb">计算机与工程</text>
+<text x="73" y="1089" font-size="25" font-weight="650" fill="#2563eb">600–950 h</text>
+<text x="73" y="1123" font-size="21" font-weight="400" fill="#475569">现代 C++、CS106B、离散数学</text>
+<text x="73" y="1153" font-size="21" font-weight="400" fill="#475569">算法、CSAPP、OSTEP</text>
+<text x="73" y="1183" font-size="21" font-weight="400" fill="#475569">软件工程</text>
 </g>
-<g id="stage-3-track-2" data-graph-role="node">
-<rect x="555" y="920" width="475" height="145" rx="10" fill="#f0fdf4" stroke="#15803d"/>
-<text x="573" y="951" font-size="23" font-weight="650" fill="#15803d">数学 · 2h/周</text>
-<text x="573" y="983" font-size="21" font-weight="400" fill="#475569">偏导与曲线曲面</text>
-<text x="573" y="1012" font-size="21" font-weight="400" fill="#475569">Bézier、B 样条、NURBS</text>
-<text x="573" y="1041" font-size="21" font-weight="400" fill="#475569">数值误差及其传播</text>
+<g id="depth-math" data-graph-role="node">
+<rect x="555" y="1020" width="475" height="245" rx="10" fill="#f0fdf4" stroke="#15803d"/>
+<text x="573" y="1054" font-size="24" font-weight="700" fill="#15803d">数学与几何</text>
+<text x="573" y="1089" font-size="25" font-weight="650" fill="#15803d">605–955 h</text>
+<text x="573" y="1123" font-size="21" font-weight="400" fill="#475569">线代、解析几何、微积分</text>
+<text x="573" y="1153" font-size="21" font-weight="400" fill="#475569">数值计算、计算几何</text>
+<text x="573" y="1183" font-size="21" font-weight="400" fill="#475569">曲线曲面及微分几何</text>
 </g>
-<g id="stage-3-track-3" data-graph-role="node">
-<rect x="1055" y="920" width="475" height="145" rx="10" fill="#fff7ed" stroke="#c2410c"/>
-<text x="1073" y="951" font-size="23" font-weight="650" fill="#c2410c">OCCT 实践 · 3h/周</text>
-<text x="1073" y="983" font-size="21" font-weight="400" fill="#475569">B-rep 有效性诊断</text>
-<text x="1073" y="1012" font-size="21" font-weight="400" fill="#475569">布尔运算与失败定位</text>
-<text x="1073" y="1041" font-size="21" font-weight="400" fill="#475569">修复前后验证与回归</text>
+<g id="depth-occt" data-graph-role="node">
+<rect x="1055" y="1020" width="475" height="245" rx="10" fill="#fff7ed" stroke="#c2410c"/>
+<text x="1073" y="1054" font-size="24" font-weight="700" fill="#c2410c">OCCT 与三项实践</text>
+<text x="1073" y="1089" font-size="25" font-weight="650" fill="#c2410c">315–510 h</text>
+<text x="1073" y="1123" font-size="21" font-weight="400" fill="#475569">轮廓与几何特征</text>
+<text x="1073" y="1153" font-size="21" font-weight="400" fill="#475569">B-rep 诊断与修复</text>
+<text x="1073" y="1183" font-size="21" font-weight="400" fill="#475569">规模化性能优化</text>
 </g>
-<text x="55" y="1108" font-size="21" font-weight="550" fill="#0f172a">成果 ② B-rep 诊断与修复　区分几何、拓扑与容差问题，验证修复结果。</text>
-<path id="stage-edge-3" data-graph-role="edge" d="M800 1140 V1163" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
-<rect x="30" y="1165" width="1540" height="280" rx="12" fill="#ffffff" stroke="#d1d5db"/>
-<text x="55" y="1201" font-size="26" font-weight="700" fill="#0f172a">04  规模与性能</text>
-<text x="1055" y="1200" font-size="21" font-weight="400" fill="#64748b">参考安排 · 23 周 / 161 小时</text>
-<g id="stage-4-track-1" data-graph-role="node">
-<rect x="55" y="1225" width="475" height="145" rx="10" fill="#eff6ff" stroke="#2563eb"/>
-<text x="73" y="1256" font-size="23" font-weight="650" fill="#2563eb">核心 · 2h/周</text>
-<text x="73" y="1288" font-size="21" font-weight="400" fill="#475569">CPU 性能剖析</text>
-<text x="73" y="1317" font-size="21" font-weight="400" fill="#475569">空间索引与候选筛选</text>
-<text x="73" y="1346" font-size="21" font-weight="400" fill="#475569">依据测量定位瓶颈</text>
+<text x="55" y="1310" font-size="23" font-weight="650" fill="#7e22ce">图形继续深化</text>
+<text x="280" y="1310" font-size="23" font-weight="400" fill="#475569">几何与网格、GAMES101 作业 4、帧缓冲与实例化</text>
+<text x="55" y="1364" font-size="23" font-weight="650" fill="#0f172a">三类主干共 1,520–2,415 小时，贯穿前两层，首轮重合内容只计一次</text>
+<text x="55" y="1407" font-size="22" font-weight="400" fill="#475569">新增的图形学、OpenGL 与集成练习单独估算</text>
+<path id="to-extension" data-graph-role="edge" d="M800 1445 V1473" fill="none" stroke="#64748b" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="30" y="1480" width="1540" height="300" rx="12" fill="#ffffff" stroke="#c4b5fd"/>
+<text x="55" y="1525" font-size="30" font-weight="750" fill="#7e22ce">第三层  按需扩展</text>
+<text x="55" y="1564" font-size="22" font-weight="400" fill="#475569">依据实际问题选择分支，完成必要先修后再进入</text>
+<g id="extension-kernel" data-graph-role="node">
+<rect x="55" y="1590" width="475" height="140" rx="10" fill="#fff7ed" stroke="#c2410c"/>
+<text x="73" y="1624" font-size="24" font-weight="700" fill="#c2410c">几何内核</text>
+<text x="73" y="1665" font-size="21" font-weight="400" fill="#475569">稳健算法与内核机制</text>
+<text x="73" y="1695" font-size="21" font-weight="400" fill="#475569">更复杂的建模与修复</text>
 </g>
-<g id="stage-4-track-2" data-graph-role="node">
-<rect x="555" y="1225" width="475" height="145" rx="10" fill="#f0fdf4" stroke="#15803d"/>
-<text x="573" y="1256" font-size="23" font-weight="650" fill="#15803d">数学 · 2h/周</text>
-<text x="573" y="1288" font-size="21" font-weight="400" fill="#475569">误差界</text>
-<text x="573" y="1317" font-size="21" font-weight="400" fill="#475569">算法正确性与复杂度分析</text>
-<text x="573" y="1346" font-size="21" font-weight="400" fill="#475569">精度、规模与代价的关系</text>
+<g id="extension-render" data-graph-role="node">
+<rect x="555" y="1590" width="475" height="140" rx="10" fill="#faf5ff" stroke="#7e22ce"/>
+<text x="573" y="1624" font-size="24" font-weight="700" fill="#7e22ce">图形渲染</text>
+<text x="573" y="1665" font-size="21" font-weight="400" fill="#475569">高级光照与渲染技术</text>
+<text x="573" y="1695" font-size="21" font-weight="400" fill="#475569">可视化与交互深化</text>
 </g>
-<g id="stage-4-track-3" data-graph-role="node">
-<rect x="1055" y="1225" width="475" height="145" rx="10" fill="#fff7ed" stroke="#c2410c"/>
-<text x="1073" y="1256" font-size="23" font-weight="650" fill="#c2410c">OCCT 实践 · 3h/周</text>
-<text x="1073" y="1288" font-size="21" font-weight="400" fill="#475569">大模型几何处理</text>
-<text x="1073" y="1317" font-size="21" font-weight="400" fill="#475569">规模化用例与性能回归</text>
-<text x="1073" y="1346" font-size="21" font-weight="400" fill="#475569">先验证正确性，再比较性能</text>
+<g id="extension-parallel" data-graph-role="node">
+<rect x="1055" y="1590" width="475" height="140" rx="10" fill="#f0fdfa" stroke="#0f766e"/>
+<text x="1073" y="1624" font-size="24" font-weight="700" fill="#0f766e">并发与 GPU</text>
+<text x="1073" y="1665" font-size="21" font-weight="400" fill="#475569">C++ 并发、CS149</text>
+<text x="1073" y="1695" font-size="21" font-weight="400" fill="#475569">CUDA 与性能分析</text>
 </g>
-<text x="55" y="1413" font-size="21" font-weight="550" fill="#0f172a">成果 ③ 规模化性能优化　先做正确性回归，再记录数据规模、配置与多次测量的结果。</text>
-<rect x="30" y="1470" width="1540" height="235" rx="12" fill="#ffffff" stroke="#d1d5db"/>
-<text x="55" y="1510" font-size="26" font-weight="700" fill="#7e22ce">图形学基础与按需选修</text>
-<text x="55" y="1551" font-size="22" font-weight="400" fill="#475569">在 OCCT 示例中练习变换、投影与拾取，用几何量核验观察结果。</text>
-<text x="55" y="1590" font-size="22" font-weight="400" fill="#475569">需要扩展时再选学 Qt、GAMES101 系列作业、LearnOpenGL、CS149 线程池或 CUDA。</text>
-<text x="55" y="1630" font-size="21" font-weight="400" fill="#475569">每阶段选用对应的教材原题和官方示例，数学推导与代码验证并行。</text>
-<text x="55" y="1672" font-size="22" font-weight="600" fill="#0f172a">三项成果　轮廓与几何特征  →  B-rep 诊断与修复  →  规模化性能优化</text>
+<rect x="30" y="1810" width="1540" height="90" rx="12" fill="#0f172a" stroke="#0f172a"/>
+<text x="55" y="1847" font-size="26" font-weight="650" fill="#ffffff">最小核心 → 系统深化 → 按需扩展</text>
+<text x="55" y="1880" font-size="21" font-weight="400" fill="#e2e8f0">以原课程练习、官方示例和独立验证衔接理论与实践</text>
 </svg>
     </div>
   </main>

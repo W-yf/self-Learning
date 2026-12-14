@@ -1,59 +1,86 @@
 # 学习资源
 
-按[学习计划](LEARNING_PLAN.md)选题。每个主题先用一套主材料，遇到具体问题再查补充资料。[当前进度](STATUS.md)
+[学习计划](LEARNING_PLAN.md)规定先修和验收，[STATUS](STATUS.md)记录实际进度。先选一套主材料，遇到具体问题再查补充资料。
 
-## 编程、算法与系统
+[最小核心](#最小核心) · [计算机与工程](#计算机与工程) · [数学与几何](#数学与几何) · [建模与渲染](#建模与渲染) · [方向扩展](#方向扩展)
 
-| 主材料 | 选读与练习 |
+## 最小核心
+
+### 编程和数学
+
+| 起点 | 第一轮怎么用 |
 |---|---|
 | [CS50x 2026](https://cs50.harvard.edu/x/2026/) · [大纲](https://cs50.harvard.edu/x/2026/syllabus/) | Week 1–5 的 C 原题，见[课程说明](courses/cs50x-c/README.md) |
-| [CS106L Spring 2025](https://web.stanford.edu/class/archive/cs/cs106l/cs106l.1256/) · [PPP 第 3 版](https://www.stroustrup.com/programming.html) | 生命周期、容器、泛型、移动语义与 RAII。教材用于补缺 |
-| [CS106B Spring 2025](https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1256/) · [讲次](https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1256/lecture_index) | 递归、复杂度、哈希、树和图。原题沿用该学期框架 |
-| [CSAPP 第 3 版](https://csapp.cs.cmu.edu/3e/) · [15-213 课表](https://www.cs.cmu.edu/afs/cs/academic/class/15213-s25/www/schedule.html) · [自学实验](https://csapp.cs.cmu.edu/3e/labs.html) | 第 1–3、5–6 章。Cache Lab 选用允许自学的材料 |
-| [OSTEP](https://pages.cs.wisc.edu/~remzi/OSTEP/) · [MIT 6.042J](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/) | 前者选并发原题与模拟器，后者配合证明、递推与图算法 |
+| [CS106L Spring 2025](https://web.stanford.edu/class/archive/cs/cs106l/cs106l.1256/) · [PPP 第 3 版](https://www.stroustrup.com/programming.html) | 以 CS106L 和原作业为主，PPP 补缺。关注生命周期、移动、RAII、容器与迭代器 |
+| [CSAPP 第 3 版](https://csapp.cs.cmu.edu/3e/) · [CS106B Spring 2025](https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1256/) | 先查 CSAPP 的数据表示、浮点与内存布局，结合 CS106B 的复杂度、基本容器与遍历练习 |
+| [MIT 18.06 · Spring 2010](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/) · [3Blue1Brown](https://www.3blue1brown.com/topics/linear-algebra) | 先练线性方程、矩阵、基、秩、正交投影和行列式。18.06 题号对应 Strang 第 4 版 |
+| [吕林根、许子道《解析几何》第 5 版](https://xuanshu.hep.com.cn/front/book/findBookDetails?bookId=5bc22e30f18f967ee7f37856) | 向量、坐标、点线面、位置关系与常见二次曲面。用同一组点验证手算和程序的变换结果 |
 
-调试与性能分析可查 [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) · [Compiler Explorer](https://godbolt.org/) · [Missing Semester](https://missing.csail.mit.edu/2020/debugging-profiling/)。中文辅助材料有[Dr.Dng CSAPP 讲解](https://www.bilibili.com/video/BV1hf4y1P7qW/)。
+### 从几何到画面
 
-## 数学与计算几何
+按[实践顺序](LEARNING_PLAN.md#实践顺序)交替使用下面的材料。OCCT 文档固定在 `V7_9_0`，实验以实际 7.9.x 补丁版本的头文件、示例与构建结果为准。
 
-| 材料 | 用法 |
+| 练习 | 资料入口 |
 |---|---|
-| [MIT 18.06 · Spring 2010](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/) · [3Blue1Brown](https://www.3blue1brown.com/topics/linear-algebra) | 线性方程、基、投影和行列式。原题对应 Strang 第 4 版，视频辅助建立直觉 |
-| [吕林根、许子道《解析几何》第 5 版](https://xuanshu.hep.com.cn/front/book/findBookDetails?bookId=5bc22e30f18f967ee7f37856) | 向量与坐标、直线与平面、二次曲线曲面 |
-| [Erickson · CS 497](https://jeffe.cs.illinois.edu/teaching/497geom/) · [Shewchuk · Robust Predicates](https://www.cs.cmu.edu/~quake/robust.html) | 从凸包、方向判定和几何变换入手，用近共线反例理解符号误判 |
-| [Fundamentals of Numerical Computation](https://fncbook.com/) | 第 1 章的浮点数、条件与稳定性，练习相消与误差传播 |
-| [MIT 18.01SC](https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/) · [MIT 18.02SC](https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/) | 导数、参数曲线、偏导、链式法则、梯度与切平面 |
-| [Shene 讲义](https://pages.mtu.edu/~shene/COURSES/cs3621/NOTES/) · [Bézier 原题](https://pages.mtu.edu/~shene/COURSES/cs3621/NOTES/spline/Bezier/problems.html) · [B 样条原题](https://pages.mtu.edu/~shene/COURSES/cs3621/NOTES/spline/B-spline/problems.html) · [Farin 第 5 版](https://www.farinhansford.com/books/cagd/toc.html) | 先用讲义和原题练习求值、节点与连续性，再查有理曲线和曲面 |
+| 认识模型，区分曲线与边、曲面与面 | [Introduction](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/dox/introduction/introduction.md) · [Modeling Data](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/dox/user_guides/modeling_data/modeling_data.md) |
+| 学变换与投影 | [GAMES101](https://sites.cs.ucsb.edu/~lingqi/teaching/games101.html) 第 1–4 讲 · [作业 0 说明](https://games-cn.org/wp-content/uploads/2023/10/pa0.pdf) · [作业 0](https://games-cn.org/forums/topic/graphics-intro-hw0/) · [作业 1](https://games-cn.org/forums/topic/graphics-intro-hw1/) |
+| 建立窗口，画第一个三角形 | [LearnOpenGL](https://learnopengl.com/) · [创建窗口](https://learnopengl.com/Getting-started/Creating-a-window) · [渲染循环](https://learnopengl.com/Getting-started/Hello-Window) · [顶点与索引](https://learnopengl.com/Getting-started/Hello-Triangle) · [GLSL](https://learnopengl.com/Getting-started/Shaders) |
+| 构造模型，遍历拓扑，读写 STEP | [Bottle 教程](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/dox/tutorial/tutorial.md) · [Modeling Algorithms](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/dox/user_guides/modeling_algos/modeling_algos.md) · [STEP Translator](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/dox/user_guides/step/step.md) |
+| 验证光栅化、深度、插值和着色 | GAMES101 第 5–9 讲 · [作业 2](https://games-cn.org/forums/topic/graphics-intro-hw2/) · [作业 3](https://games-cn.org/forums/topic/graphics-intro-hw3/) 基础部分 · [往期作业与更正汇总](https://games-cn.org/forums/topic/allhw/) |
+| 在 OpenGL 里复现同一组变换 | [变换](https://learnopengl.com/Getting-started/Transformations) · [坐标空间](https://learnopengl.com/Getting-started/Coordinate-Systems) · [相机](https://learnopengl.com/Getting-started/Camera) |
+| 分开检查贴图、明暗、遮挡和缺面 | [纹理](https://learnopengl.com/Getting-started/Textures) · [基础光照](https://learnopengl.com/Lighting/Basic-Lighting) · [深度测试](https://learnopengl.com/Advanced-OpenGL/Depth-testing) · [面剔除](https://learnopengl.com/Advanced-OpenGL/Face-culling) |
+| 从 OCCT 的面取得三角形 | [Mesh 指南](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/dox/user_guides/mesh/mesh.md) · [BRep_Tool::Triangulation](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/src/BRep/BRep_Tool.hxx) · [Poly_Triangulation](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/src/Poly/Poly_Triangulation.hxx) |
+| 联调查看器 | [CMake 教程](https://cmake.org/cmake/help/latest/guide/tutorial/index.html) · [GLFW 快速入门](https://www.glfw.org/docs/latest/quick.html) · [OCCT Visualization](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/dox/user_guides/visualization/visualization.md)（对照 AIS 显示与选择） |
 
-## OCCT 7.9.x
+作业如有不同版本，先核对题面、勘误和框架。课程页面可从 GAMES101 主页进入。受限框架、答案和测试只在相应课程环境使用。查看器使用独立代码与合成或许可明确的模型。
 
-官方链接固定在 `V7_9_0`。实验以实际补丁版本的头文件和示例为准。
+## 计算机与工程
 
-| 要解决的问题 | 对应资料 |
+首轮用过的教材继续用同一版本。系统深化按[各门课程的完整范围](LEARNING_PLAN.md#计算机基础与软件工程)选择作业和实验。
+
+| 课程 | 主材料和练习 |
 |---|---|
-| 认识模块，区分几何与拓扑 | [Introduction](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/dox/introduction/introduction.md) · [Modeling Data](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/dox/user_guides/modeling_data/modeling_data.md) · [Bottle 教程](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/dox/tutorial/tutorial.md) |
+| 现代 C++ | CS106L 与 PPP 之后，结合 [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)、cppreference 的[生命周期](https://en.cppreference.com/w/cpp/language/lifetime.html)与[容器失效规则](https://en.cppreference.com/w/cpp/container.html)，用 [Compiler Explorer](https://godbolt.org/) 对照对象布局、拷贝与编译结果 |
+| 数据结构 | [CS106B Spring 2025](https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1256/) · [讲次](https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1256/lecture_index) · [原作业说明](https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1256/about_assignments)。覆盖 7 次主要作业涉及的能力，区分教学库与 STL |
+| 离散数学 | [MIT 6.042J](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/) 的证明、归纳、递推、图、计数与概率题。为几何遍历写终止与无遗漏证明 |
+| 算法设计 | [MIT 6.006](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/) · [习题与解答](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/assignments/)。重点补充图算法、动态规划和复杂度分析 |
+| 系统 | [CSAPP 第 3 版](https://csapp.cs.cmu.edu/3e/) · [15-213 课表](https://www.cs.cmu.edu/afs/cs/academic/class/15213-s25/www/schedule.html) · [自学实验](https://csapp.cs.cmu.edu/3e/labs.html) · [章节组织](https://csapp.cs.cmu.edu/3e/courses.html)。重点 Data、Cache、Malloc Lab，Shell、Architecture 按需。[Dr.Dng CSAPP 讲解](https://www.bilibili.com/video/BV1hf4y1P7qW/) 用作辅助 |
+| 操作系统 | [OSTEP](https://pages.cs.wisc.edu/~remzi/OSTEP/) · [原书配套练习](https://pages.cs.wisc.edu/~remzi/OSTEP/Homework/homework.html)。先推算调度与分页，再用模拟器核对。并发增加手写同步练习，持久化关注文件系统及一致性 |
+| 软件工程 | [Sommerville《软件工程》第 10 版](https://www.pearson.com/en-us/pearsonplus/p/9780137503148) · [配套材料](https://software-engineering-book.com/intro/) · [视频](https://software-engineering-book.com/videos/)。选第 4–7、22–23 章的需求、建模、接口和风险分析题。 |
+| 设计与调试 | [《软件设计的哲学》讨论页](https://web.stanford.edu/~ouster/cs190-winter23/lectures/aposd/) · [CS190](https://web.stanford.edu/~ouster/cs190-winter23/) · [PrimeGenerator](https://web.stanford.edu/~ouster/cs190-winter23/lectures/primes/) · [CMU 17-313](https://cmu-313.github.io/)。按需查阅模块边界、规格与设计练习。 [Missing Semester](https://missing.csail.mit.edu/2020/debugging-profiling/) 用于调试与性能分析 |
+
+## 数学与几何
+
+| 课程 | 主材料和练习 |
+|---|---|
+| 线性代数 | 继续 MIT 18.06 [10 套作业](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/assignments/)与[考试原卷](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/exams/)，覆盖四个基本子空间、最小二乘、QR、特征分解、正定矩阵、SVD |
+| 解析几何 | 继续《解析几何》第 5 版中的轨迹、二次曲线与曲面、一般方程及坐标变换习题 |
+| 单变量微积分 | [MIT 18.01SC](https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/) · [原题库](https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/resources/problem-sets/)。按单元练极限、微分应用、积分、弧长、级数与 Taylor 误差 |
+| 多元微积分 | [MIT 18.02SC](https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/) · [原题库](https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/resources/problem-sets/)。保留综合题，覆盖偏导、约束极值、换元、重积分、曲线曲面积分与定向 |
+| 数值计算 | [Fundamentals of Numerical Computation](https://fncbook.com/) 第 1–5 章选题，涵盖[条件与稳定性](https://fncbook.com/conditioning/)、线性系统、[QR 与拟合](https://fncbook.com/qr/)、[求根](https://fncbook.com/newton/)、插值、[差分](https://fncbook.com/finitediffs/)与[数值积分](https://fncbook.com/integration/) |
+| 计算几何 | [Erickson · CS 497](https://jeffe.cs.illinois.edu/teaching/497geom/) · [Mount CMSC 754 讲义](https://www.cs.umd.edu/class/fall2021/cmsc754/lectures.html) · [Shewchuk · Robust Predicates](https://www.cs.cmu.edu/~quake/robust.html)。配合求交、剖分、空间搜索和近共线反例 |
+| CAGD | [Shene 讲义](https://pages.mtu.edu/~shene/COURSES/cs3621/NOTES/) · [Bézier 原题](https://pages.mtu.edu/~shene/COURSES/cs3621/NOTES/spline/Bezier/problems.html) · [B 样条原题](https://pages.mtu.edu/~shene/COURSES/cs3621/NOTES/spline/B-spline/problems.html) · [Farin 第 5 版](https://www.farinhansford.com/books/cagd/toc.html)。从求值、细分、插结到有理曲线、曲面、插值和逼近。先独立计算，再用 OCCT 核验 |
+| 微分几何 | [UCLA Math 120A 讲义](https://www.math.ucla.edu/~sucharit/120A-notes.html) 第 3–4、13、19 讲起，学习曲率、挠率和基本形式。用 [CMU 离散微分几何](https://www.cs.cmu.edu/~kmcrane/Projects/DDG/) 对照网格上的几何量 |
+
+## 建模与渲染
+
+| 问题 | 深化材料 |
+|---|---|
 | 构造、变换、求交、定位布尔运算失败 | [Modeling Algorithms](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/dox/user_guides/modeling_algos/modeling_algos.md) · [Boolean Operations](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/dox/specification/boolean_operations/boolean_operations.md) |
 | 检查形体有效性与修复副作用 | [BRepCheck_Analyzer](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/src/BRepCheck/BRepCheck_Analyzer.hxx) · [Shape Healing](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/dox/user_guides/shape_healing/shape_healing.md) |
 | 显示、选择和数据交换 | [User Guides](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/dox/user_guides/user_guides.md) · [Quaoar 第 4 集](https://www.youtube.com/watch?v=PXkv7fmURnI) · [第 7 集](https://www.youtube.com/watch?v=ie7UCyg_b4Q) · [第 8 集](https://www.youtube.com/watch?v=qGPxaqyNMRE) |
 | 观察上层建模与重算 | [FreeCAD](https://github.com/FreeCAD/FreeCAD) · [Part Box 示例](https://github.com/FreeCAD/FreeCAD/blob/main/src/Mod/Part/App/FeaturePartBox.cpp)，按示例所用版本核对 |
+| 几何表示与网格处理 | GAMES101 几何部分 · [作业 4](https://games-cn.org/forums/topic/graphics-intro-hw4/)。配合曲线求值、细分与网格简化。数学与光栅化可查《Fundamentals of Computer Graphics》第 4 版 |
+| 实时渲染 | 从 LearnOpenGL 的光照、材质和多光源继续到[模型加载](https://learnopengl.com/Model-Loading/Model)、[帧缓冲](https://learnopengl.com/Advanced-OpenGL/Framebuffers)、混合、模板测试、[实例化](https://learnopengl.com/Advanced-OpenGL/Instancing)与[抗锯齿](https://learnopengl.com/Advanced-OpenGL/Anti-Aliasing) |
 
-## 按需查阅
+## 方向扩展
 
 <details>
-<summary>软件设计与 CAM 概念</summary>
+<summary>CAM、Qt 与高级渲染</summary>
 
-- [Sommerville《软件工程》第 10 版](https://www.pearson.com/en-us/pearsonplus/p/9780137503148) · [配套材料](https://software-engineering-book.com/intro/) · [视频](https://software-engineering-book.com/videos/)。选第 4–7、22–23 章的需求、建模、接口和风险分析题。
-- [《软件设计的哲学》讨论页](https://web.stanford.edu/~ouster/cs190-winter23/lectures/aposd/) · [CS190](https://web.stanford.edu/~ouster/cs190-winter23/) · [PrimeGenerator](https://web.stanford.edu/~ouster/cs190-winter23/lectures/primes/) · [CMU 17-313](https://cmu-313.github.io/)。按需查阅模块边界、规格与设计练习。
 - [机械制造技术基础](https://www.icourse163.org/course/detail.htm?cid=1003482003) · [机械 CAD/CAM 技术](https://www.cmpedu.com/books/book/5606280.htm) · [LinuxCNC 五轴运动学](https://linuxcnc.org/docs/stable/html/motion/5-axis-kinematics.html)。核对定位、公差、刀位与坐标系。
-
-</details>
-
-<details>
-<summary>Qt、拾取与渲染</summary>
-
 - [Qt Widgets](https://doc.qt.io/qt-6/widgets-getting-started.html) · [Hello GL2](https://doc.qt.io/qt-6/qtopengl-hellogl2-example.html) · [OCCT Qt samples](https://github.com/Open-Cascade-SAS/OCCT/tree/V7_9_0/samples/qt)。按窗口、显示和交互需求选例。
-- [GAMES101](https://sites.cs.ucsb.edu/~lingqi/teaching/games101.html) · [作业 0 说明](https://games-cn.org/wp-content/uploads/2023/10/pa0.pdf) · [作业 0](https://games-cn.org/forums/topic/graphics-intro-hw0/) · [作业 1](https://games-cn.org/forums/topic/graphics-intro-hw1/) · [作业 2](https://games-cn.org/forums/topic/graphics-intro-hw2/) · [作业 3](https://games-cn.org/forums/topic/graphics-intro-hw3/) · [作业 4](https://games-cn.org/forums/topic/graphics-intro-hw4/)。选作 0–2 和 3 基础部分，4 可配合 Bézier。
-- [LearnOpenGL](https://learnopengl.com/) 配合窗口、光照、模型加载和深度测试。数学与光栅化可查《Fundamentals of Computer Graphics》第 4 版。
+- GAMES101 选读 BVH、光线追踪、材质和动画。LearnOpenGL 选读高级光照、阴影、HDR、PBR 与延迟渲染。
 
 </details>
 

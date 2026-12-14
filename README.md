@@ -1,15 +1,18 @@
 # self-Learning
 
-用 C++ 和 OCCT 7.9.x 练习计算几何。围绕轮廓与特征识别、B-rep 诊断与修复、规模化性能优化，逐步学会独立定位问题、验证正确性和解释性能差异。
+用 C++ 处理三维几何，验证计算结果与性能。先把 OCCT 的几何模型变成 OpenGL 能显示的网格，再沿计算机基础、数学、几何建模和图形学四条主线深入。
 
-| 想做什么 | 从哪里开始 |
+| 学习层次 | 做到什么 |
 |---|---|
-| 继续学习 | [当前进度、课程目录和下一步](STATUS.md) |
-| 了解学习安排 | [四阶段计划与验收标准](LEARNING_PLAN.md) · [可缩放路线图](docs/learning-roadmap.html) |
-| 找原题和示例 | [课程、教材与官方文档](RESOURCES.md) |
-| 整理或提交成果 | [协作、证据与公开规则](AGENTS.md) |
+| [最小核心](LEARNING_PLAN.md#最小核心) | 结合 GAMES101 和 LearnOpenGL，独立完成一个能核验坐标、方向和离散误差的小型模型查看器 |
+| [系统深化](LEARNING_PLAN.md#系统深化) | 保留完整的计算机与数学主干，用轮廓识别、B-rep 诊断与修复、规模化优化检验能力 |
+| [方向扩展](LEARNING_PLAN.md#方向扩展) | 根据实际问题选择几何内核、渲染或并行计算等方向 |
 
-![C++、计算几何与 OCCT 学习路线](docs/learning-roadmap.svg)
+**继续学习**　先读 [STATUS](STATUS.md) 和当前课程 README。课程范围、先修和验收见[学习计划](LEARNING_PLAN.md)，原题、示例与文档见[学习资源](RESOURCES.md)。
+
+[可缩放路线图](docs/learning-roadmap.html) · [SVG 原图](docs/learning-roadmap.svg) · [协作与公开规则](AGENTS.md)
+
+![C++、计算几何与三维可视化学习路线](docs/learning-roadmap.svg)
 
 ## 两台电脑同步与接续学习
 
