@@ -1,20 +1,34 @@
 # 学习资源
 
-[学习计划](LEARNING_PLAN.md)规定先修和验收，[STATUS](STATUS.md)记录实际进度。先选一套主材料，遇到具体问题再查补充资料。
+[学习计划](LEARNING_PLAN.md)规定先修和验收，[STATUS](STATUS.md)记录实际进度。每个主题先跟一套系统视频和教材，独立做题、手写代码与调试。官方示例用于查接口和对照行为，AI 只按[辅助学习规则](AGENTS.md#手写与-ai-辅助)提供帮助。
 
 [最小核心](#最小核心) · [计算机与工程](#计算机与工程) · [数学与几何](#数学与几何) · [建模与渲染](#建模与渲染) · [方向扩展](#方向扩展)
 
 ## 最小核心
 
-### 编程和数学
+### 线性代数
+
+| 用途 | 推荐资料 | 怎么用 |
+|---|---|---|
+| 主课 | [MIT 18.06 · 2010 春季](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/) · [34 讲视频](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/video_galleries/video-lectures/) · [双语字幕版](https://www.bilibili.com/video/BV1xQ4y1Z7AY/) | 按[线代分段计划](LEARNING_PLAN.md#线性代数怎么接入原型)学。首轮先用方程、矩阵、基、秩、投影与行列式 |
+| 主教材 | [Strang《线性代数导论》第 5 版中译本](https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=6620038b74ce561611bd9f10) · [MIT 第 4、5 版章节对照](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/readings/) | 先读向量、线性组合与方程组。按主题对照视频和教材，教学日历序号与视频讲次有差异 |
+| 自学与习题 | [MIT 18.06SC](https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/) · [第一讲与练习](https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/ax-b-and-the-four-subspaces/the-geometry-of-linear-equations/) | 正课只看一遍。先独立做题，再查助教讲解和答案。2010 年作业按第 4 版题号布置，使用第 5 版时按主题选对应习题或 SC 练习 |
+| 几何直觉 | [3Blue1Brown《线性代数的本质》双语合集](https://www.bilibili.com/video/BV1ys411472E/) · [原站](https://www.3blue1brown.com/topics/linear-algebra) | 配合基、线性变换、行列式与特征向量，先预测变换结果再看动画 |
+| 空间几何 | [吕林根、许子道《解析几何》第 5 版](https://xuanshu.hep.com.cn/front/book/findBookDetails?bookId=5bc22e30f18f967ee7f37856) | 向量、坐标、点线面、位置关系与常见二次曲面。用同一组点验证手算和程序的变换结果 |
+
+### 编程与计算机基础
 
 | 起点 | 第一轮怎么用 |
 |---|---|
 | [CS50x 2026](https://cs50.harvard.edu/x/2026/) · [大纲](https://cs50.harvard.edu/x/2026/syllabus/) | Week 1–5 的 C 原题，见[课程说明](courses/cs50x-c/README.md) |
 | [CS106L Spring 2025](https://web.stanford.edu/class/archive/cs/cs106l/cs106l.1256/) · [PPP 第 3 版](https://www.stroustrup.com/programming.html) | 以 CS106L 和原作业为主，PPP 补缺。关注生命周期、移动、RAII、容器与迭代器 |
 | [CSAPP 第 3 版](https://csapp.cs.cmu.edu/3e/) · [CS106B Spring 2025](https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1256/) | 先查 CSAPP 的数据表示、浮点与内存布局，结合 CS106B 的复杂度、基本容器与遍历练习 |
-| [MIT 18.06 · Spring 2010](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/) · [3Blue1Brown](https://www.3blue1brown.com/topics/linear-algebra) | 先练线性方程、矩阵、基、秩、正交投影和行列式。18.06 题号对应 Strang 第 4 版 |
-| [吕林根、许子道《解析几何》第 5 版](https://xuanshu.hep.com.cn/front/book/findBookDetails?bookId=5bc22e30f18f967ee7f37856) | 向量、坐标、点线面、位置关系与常见二次曲面。用同一组点验证手算和程序的变换结果 |
+
+### 规格、验证与独立学习
+
+- [南京大学《生成式软件工程》](https://jyywiki.cn/GSE/2026/) · [第 1 讲视频](https://www.bilibili.com/video/BV1pb8o6yE8f/) · [官方讲义](https://jyywiki.cn/GSE/2026/lect1.md) · [学生整理的图文讲义](https://blog.simona.plus/lecture-to-notes/index.html#course=nju-gse-2026)。用 Intent、Spec、Impl 检查自己写的实验，遇到表述差异以原课为准。
+- 设计实验前选读[需求与架构](https://jyywiki.cn/GSE/2026/lect7.md)，设计反例时看[软件质量保障 1](https://jyywiki.cn/GSE/2026/lect11.md) 和 [2](https://jyywiki.cn/GSE/2026/lect12.md)。先写下可推翻自己判断的输入，运行后解释结论适用到哪里。
+- [Peter Naur · Programming as Theory Building](https://www.sciencedirect.com/science/article/pii/0165607485900328)（选读）。复盘时合上代码，尝试解释设计理由，以及需求变化时应修改哪里。
 
 ### 从几何到画面
 
@@ -22,7 +36,9 @@
 
 | 练习 | 资料入口 |
 |---|---|
+| 从控制台开始 | [CMake 教程](https://cmake.org/cmake/help/latest/guide/tutorial/index.html) · 先用自写的小程序核对手算值。学习矩阵分解时可用 [Eigen 线性代数教程](https://libeigen.gitlab.io/eigen/docs-nightly/group__TutorialLinearAlgebra.html) 做独立对照 |
 | 认识模型，区分曲线与边、曲面与面 | [Introduction](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/dox/introduction/introduction.md) · [Modeling Data](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/dox/user_guides/modeling_data/modeling_data.md) |
+| 核对点、向量和坐标变换 | [gp_Pnt](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/src/gp/gp_Pnt.hxx) · [gp_Vec](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/src/gp/gp_Vec.hxx) · [gp_Trsf](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/src/gp/gp_Trsf.hxx) |
 | 学变换与投影 | [GAMES101](https://sites.cs.ucsb.edu/~lingqi/teaching/games101.html) 第 1–4 讲 · [作业 0 说明](https://games-cn.org/wp-content/uploads/2023/10/pa0.pdf) · [作业 0](https://games-cn.org/forums/topic/graphics-intro-hw0/) · [作业 1](https://games-cn.org/forums/topic/graphics-intro-hw1/) |
 | 建立窗口，画第一个三角形 | [LearnOpenGL](https://learnopengl.com/) · [创建窗口](https://learnopengl.com/Getting-started/Creating-a-window) · [渲染循环](https://learnopengl.com/Getting-started/Hello-Window) · [顶点与索引](https://learnopengl.com/Getting-started/Hello-Triangle) · [GLSL](https://learnopengl.com/Getting-started/Shaders) |
 | 构造模型，遍历拓扑，读写 STEP | [Bottle 教程](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/dox/tutorial/tutorial.md) · [Modeling Algorithms](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/dox/user_guides/modeling_algos/modeling_algos.md) · [STEP Translator](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/dox/user_guides/step/step.md) |
@@ -30,7 +46,8 @@
 | 在 OpenGL 里复现同一组变换 | [变换](https://learnopengl.com/Getting-started/Transformations) · [坐标空间](https://learnopengl.com/Getting-started/Coordinate-Systems) · [相机](https://learnopengl.com/Getting-started/Camera) |
 | 分开检查贴图、明暗、遮挡和缺面 | [纹理](https://learnopengl.com/Getting-started/Textures) · [基础光照](https://learnopengl.com/Lighting/Basic-Lighting) · [深度测试](https://learnopengl.com/Advanced-OpenGL/Depth-testing) · [面剔除](https://learnopengl.com/Advanced-OpenGL/Face-culling) |
 | 从 OCCT 的面取得三角形 | [Mesh 指南](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/dox/user_guides/mesh/mesh.md) · [BRep_Tool::Triangulation](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/src/BRep/BRep_Tool.hxx) · [Poly_Triangulation](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/src/Poly/Poly_Triangulation.hxx) |
-| 联调查看器 | [CMake 教程](https://cmake.org/cmake/help/latest/guide/tutorial/index.html) · [GLFW 快速入门](https://www.glfw.org/docs/latest/quick.html) · [OCCT Visualization](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/dox/user_guides/visualization/visualization.md)（对照 AIS 显示与选择） |
+| 选择窗口与交互方式 | 简单窗口可用 [GLFW](https://www.glfw.org/docs/latest/quick.html)。需要交互时学 [Qt Widgets](https://doc.qt.io/qt-6/widgets-getting-started.html) 的控件、布局与信号槽，结合 [QOpenGLWidget](https://doc.qt.io/qt-6/qopenglwidget.html) 和 [Hello GL2](https://doc.qt.io/qt-6/qtopengl-hellogl2-example.html) 核对渲染与资源生命周期 |
+| 联调查看器 | [OCCT Visualization](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/dox/user_guides/visualization/visualization.md) 对照 AIS 显示与选择，使用同一几何核验自写的 OpenGL 显示 |
 
 作业如有不同版本，先核对题面、勘误和框架。课程页面可从 GAMES101 主页进入。受限框架、答案和测试只在相应课程环境使用。查看器使用独立代码与合成或许可明确的模型。
 
@@ -79,7 +96,7 @@
 <summary>CAM、Qt 与高级渲染</summary>
 
 - [机械制造技术基础](https://www.icourse163.org/course/detail.htm?cid=1003482003) · [机械 CAD/CAM 技术](https://www.cmpedu.com/books/book/5606280.htm) · [LinuxCNC 五轴运动学](https://linuxcnc.org/docs/stable/html/motion/5-axis-kinematics.html)。核对定位、公差、刀位与坐标系。
-- [Qt Widgets](https://doc.qt.io/qt-6/widgets-getting-started.html) · [Hello GL2](https://doc.qt.io/qt-6/qtopengl-hellogl2-example.html) · [OCCT Qt samples](https://github.com/Open-Cascade-SAS/OCCT/tree/V7_9_0/samples/qt)。按窗口、显示和交互需求选例。
+- [OCCT Qt samples](https://github.com/Open-Cascade-SAS/OCCT/tree/V7_9_0/samples/qt)。需要拓扑树、交互选择或属性查询时对照官方示例。
 - GAMES101 选读 BVH、光线追踪、材质和动画。LearnOpenGL 选读高级光照、阴影、HDR、PBR 与延迟渲染。
 
 </details>

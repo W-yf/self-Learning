@@ -1,14 +1,16 @@
 # self-Learning
 
-用 C++ 处理三维几何，验证计算结果与性能。先把 OCCT 的几何模型变成 OpenGL 能显示的网格，再沿计算机基础、数学、几何建模和图形学四条主线深入。
+用 C++ 独立解决三维几何问题。线性代数、C++ 与 OCCT 并行起步，先用控制台核对手算结果，再逐步加入几何建模、OpenGL 显示和 Qt 交互。
+
+**三维实验原型由学习者手写。** 从视频、教材和原题出发，先预测结果，再亲自编码、调试和验证。AI 用于答疑、逐步提示、审查与补充反例，默认不代写。隔一段时间换个问题独立重做，检验能否迁移所学。
 
 | 学习层次 | 做到什么 |
 |---|---|
-| [最小核心](LEARNING_PLAN.md#最小核心) | 结合 GAMES101 和 LearnOpenGL，独立完成一个能核验坐标、方向和离散误差的小型模型查看器 |
+| [最小核心](LEARNING_PLAN.md#最小核心) | 让手写原型从向量和坐标变换演进到小型模型查看器，核验方向、离散误差和画面 |
 | [系统深化](LEARNING_PLAN.md#系统深化) | 保留完整的计算机与数学主干，用轮廓识别、B-rep 诊断与修复、规模化优化检验能力 |
 | [方向扩展](LEARNING_PLAN.md#方向扩展) | 根据实际问题选择几何内核、渲染或并行计算等方向 |
 
-**继续学习**　先读 [STATUS](STATUS.md) 和当前课程 README。课程范围、先修和验收见[学习计划](LEARNING_PLAN.md)，原题、示例与文档见[学习资源](RESOURCES.md)。
+**继续学习**　先读 [STATUS](STATUS.md) 和当前课程 README。查阅[学习计划](LEARNING_PLAN.md)、[学习资源](RESOURCES.md)或直接看[线代视频与教材](RESOURCES.md#线性代数)、[原型实践顺序](LEARNING_PLAN.md#实践顺序)和[学习与验证方法](LEARNING_PLAN.md#学习与验证)。
 
 [可缩放路线图](docs/learning-roadmap.html) · [SVG 原图](docs/learning-roadmap.svg) · [协作与公开规则](AGENTS.md)
 
