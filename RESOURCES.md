@@ -6,6 +6,8 @@
 
 ## 最小核心
 
+[第一阶段](#数学与几何计算基础)配合线代和编程课做控制台实验。[第二阶段](#occt-与几何诊断)读拓扑、容差及诊断资料。[第三阶段](#图形学与三维可视化)再接入显示。首轮选读的内容，回到主课时仍按[完整范围](LEARNING_PLAN.md#系统深化)做题和验收。
+
 ### 线性代数
 
 | 用途 | 推荐资料 | 怎么用 |
@@ -32,18 +34,35 @@
 
 ### 从几何到画面
 
-按[实践顺序](LEARNING_PLAN.md#实践顺序)交替使用下面的材料。OCCT 文档固定在 `V7_9_0`，实验以实际 7.9.x 补丁版本的头文件、示例与构建结果为准。
+按[实践顺序](LEARNING_PLAN.md#实践顺序)查阅。以下源码链接以 OCCT `V7_9_0` 为索引，实验先核对实际 7.9.x 补丁版本，调试以匹配的头文件、源码和构建结果为准。
+
+#### 数学与几何计算基础
 
 | 练习 | 资料入口 |
 |---|---|
 | 从控制台开始 | [CMake 教程](https://cmake.org/cmake/help/latest/guide/tutorial/index.html) · 先用自写的小程序核对手算值。学习矩阵分解时可用 [Eigen 线性代数教程](https://libeigen.gitlab.io/eigen/docs-nightly/group__TutorialLinearAlgebra.html) 做独立对照 |
-| 认识模型，区分曲线与边、曲面与面 | [Introduction](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/dox/introduction/introduction.md) · [Modeling Data](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/dox/user_guides/modeling_data/modeling_data.md) |
 | 核对点、向量和坐标变换 | [gp_Pnt](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/src/gp/gp_Pnt.hxx) · [gp_Vec](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/src/gp/gp_Vec.hxx) · [gp_Trsf](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/src/gp/gp_Trsf.hxx) |
+| 认识模型，区分曲线与边、曲面与面 | [Introduction](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/dox/introduction/introduction.md) · [Modeling Data](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/dox/user_guides/modeling_data/modeling_data.md) |
+| 比较精确解和浮点结果 | 配合 CSAPP 第 2 章读 [FNC 的条件数与敏感性](https://fncbook.com/conditioning/)。用《解析几何》的直线与平面题，改变角度或坐标尺度，分别核对输入扰动和计算误差 |
+
+#### OCCT 与几何诊断
+
+| 练习 | 资料入口 |
+|---|---|
+| 构造模型，遍历拓扑，读写 STEP | [Bottle 教程](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/dox/tutorial/tutorial.md) · [Modeling Algorithms](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/dox/user_guides/modeling_algos/modeling_algos.md) · [STEP Translator](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/dox/user_guides/step/step.md) |
+| 核对共享边、位置与方向 | [TopoDS_Shape](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/src/TopoDS/TopoDS_Shape.hxx) · [TopExp](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/src/TopExp/TopExp.hxx)。对同一方盒比较逐面遍历和去重映射，解释边出现次数的差别 |
+| 识别平面轮廓与孔的候选面 | [BRepTools](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/src/BRepTools/BRepTools.hxx) · [BRepAdaptor_Surface](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/src/BRepAdaptor/BRepAdaptor_Surface.hxx)。对照外环、内环和曲面类型，用局部圆柱面检验识别条件 |
+| 判断近共线、相交与边界 | [Mount 计算几何讲义](https://www.cs.umd.edu/class/fall2021/cmsc754/lectures.html) · [Shewchuk 稳健几何谓词](https://www.cs.cmu.edu/~quake/robust.html) · [Precision](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/src/Precision/Precision.hxx)。先区分几何判定的符号、浮点误差和模型允许的偏差 |
+| 缩小失败输入，跟踪源码 | [BRepCheck_Analyzer 接口](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/src/BRepCheck/BRepCheck_Analyzer.hxx) · [BRepCheck_Analyzer.cxx](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/src/BRepCheck/BRepCheck_Analyzer.cxx) · [调试与性能分析](https://missing.csail.mit.edu/2020/debugging-profiling/)。用同一对异常与正常模型比较报告和几何量，后续接[修复与布尔运算](#建模与渲染) |
+
+#### 图形学与三维可视化
+
+| 练习 | 资料入口 |
+|---|---|
 | 学变换与投影 | [GAMES101](https://sites.cs.ucsb.edu/~lingqi/teaching/games101.html) 第 1–4 讲 · [作业 0 说明](https://games-cn.org/wp-content/uploads/2023/10/pa0.pdf) · [作业 0](https://games-cn.org/forums/topic/graphics-intro-hw0/) · [作业 1](https://games-cn.org/forums/topic/graphics-intro-hw1/) |
 | 建立窗口，画第一个三角形 | [LearnOpenGL](https://learnopengl.com/) · [创建窗口](https://learnopengl.com/Getting-started/Creating-a-window) · [渲染循环](https://learnopengl.com/Getting-started/Hello-Window) · [顶点与索引](https://learnopengl.com/Getting-started/Hello-Triangle) · [GLSL](https://learnopengl.com/Getting-started/Shaders) |
-| 构造模型，遍历拓扑，读写 STEP | [Bottle 教程](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/dox/tutorial/tutorial.md) · [Modeling Algorithms](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/dox/user_guides/modeling_algos/modeling_algos.md) · [STEP Translator](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/dox/user_guides/step/step.md) |
-| 验证光栅化、深度、插值和着色 | GAMES101 第 5–9 讲 · [作业 2](https://games-cn.org/forums/topic/graphics-intro-hw2/) · [作业 3](https://games-cn.org/forums/topic/graphics-intro-hw3/) 基础部分 · [往期作业与更正汇总](https://games-cn.org/forums/topic/allhw/) |
 | 在 OpenGL 里复现同一组变换 | [变换](https://learnopengl.com/Getting-started/Transformations) · [坐标空间](https://learnopengl.com/Getting-started/Coordinate-Systems) · [相机](https://learnopengl.com/Getting-started/Camera) |
+| 验证光栅化、深度、插值和着色 | GAMES101 第 5–9 讲 · [作业 2](https://games-cn.org/forums/topic/graphics-intro-hw2/) · [作业 3](https://games-cn.org/forums/topic/graphics-intro-hw3/) 基础部分 · [往期作业与更正汇总](https://games-cn.org/forums/topic/allhw/) |
 | 分开检查贴图、明暗、遮挡和缺面 | [纹理](https://learnopengl.com/Getting-started/Textures) · [基础光照](https://learnopengl.com/Lighting/Basic-Lighting) · [深度测试](https://learnopengl.com/Advanced-OpenGL/Depth-testing) · [面剔除](https://learnopengl.com/Advanced-OpenGL/Face-culling) |
 | 从 OCCT 的面取得三角形 | [Mesh 指南](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/dox/user_guides/mesh/mesh.md) · [BRep_Tool::Triangulation](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/src/BRep/BRep_Tool.hxx) · [Poly_Triangulation](https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/src/Poly/Poly_Triangulation.hxx) |
 | 选择窗口与交互方式 | 简单窗口可用 [GLFW](https://www.glfw.org/docs/latest/quick.html)。需要交互时学 [Qt Widgets](https://doc.qt.io/qt-6/widgets-getting-started.html) 的控件、布局与信号槽，结合 [QOpenGLWidget](https://doc.qt.io/qt-6/qopenglwidget.html) 和 [Hello GL2](https://doc.qt.io/qt-6/qtopengl-hellogl2-example.html) 核对渲染与资源生命周期 |
